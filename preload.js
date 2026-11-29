@@ -9,8 +9,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
         ipcRenderer.send("reload-page");
     },
 
-    searchDomain: (domain, number) => {
-        ipcRenderer.send("search-domain", domain, number);
+    searchDomain: (domain, number, type) => {
+        ipcRenderer.send("search-domain", domain, number, type);
     },
 
     backPage: (domain) => {

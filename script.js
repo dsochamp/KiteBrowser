@@ -144,22 +144,52 @@ document.addEventListener('keydown', (event) => {
 
   if (event.key === 'Enter') {
     if (document.activeElement === searchBoxContent) {
-
-      let searchQuery = searchBoxContent.value.trim();
-
-      if (searchQuery.includes(' ')) {
+      if (searchQuery.includes(' ') && !(searchQuery.startsWith === 'file:///')) {
         searchQuery = 'https://google.com/search?q=' + searchQuery.replaceAll(' ', '+');
+        searchQuery = "http:" + searchQuery 
+        window.electronAPI.searchDomain({
+        domain: searchQuery,
+        number: activeTabIndex,
+        type: "url"
+      });
+      } else if (searchQuery.startsWith('file:///')) {
+        let searchQuery = searchBoxContent.value.trim();
+        searchQuery = searchQuery.replaceAll('file://', '')
+
+        window.electronAPI.searchDomain({
+        domain: searchQuery,
+        number: activeTabIndex,
+        type: "file"
+      });
+      } else if (searchQuery.startsWith('localhost:')) {
+        let searchQuery = searchBoxContent.value.trim();
+        searchQuery = "http:" + searchQuery 
+        window.electronAPI.searchDomain({
+        domain: searchQuery,
+        number: activeTabIndex,
+        type: "url"
+      });
       } else if ((!searchQuery.startsWith('https://') && !searchQuery.startsWith('http://') && !searchQuery.startsWith('localhost:')) && searchQuery.includes('.')) {
+        let searchQuery = searchBoxContent.value.trim();
         searchQuery = 'https://' + searchQuery;
         tabs[activeTabIndex].title = searchQuery.split('/')[2];
-      } else if (!searchQuery.startsWith('https://') && !searchQuery.startsWith('http://') && !searchQuery.startsWith('file:///')) {
-        searchQuery = 'https://google.com/search?q=' + searchQuery;
-      }
-
-      window.electronAPI.searchDomain({
+        searchQuery = "http:" + searchQuery 
+        window.electronAPI.searchDomain({
         domain: searchQuery,
-        number: activeTabIndex
+        number: activeTabIndex,
+        type: "url"
       });
+      } else if (!searchQuery.startsWith('https://') && !searchQuery.startsWith('http://') && !searchQuery.startsWith('file:///')) {
+        let searchQuery = searchBoxContent.value.trim();
+        searchQuery = 'https://google.com/search?q=' + searchQuery;
+        searchQuery = "http:" + searchQuery 
+        window.electronAPI.searchDomain({
+        domain: searchQuery,
+        number: activeTabIndex,
+        type: "url"
+      });
+      } 
+
 
       const tab = tabs[activeTabIndex];
 

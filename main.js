@@ -124,6 +124,7 @@ function addHistory() {
     activeTabIndex = webViews.length - 1;
 
     historyView.webContents.loadFile(path.join(__dirname, 'history.html'));
+    console.log(path.join(__dirname, 'history.html'));
 };
 
 function removeHistory() {
@@ -204,13 +205,18 @@ ipcMain.on("reload-page", () => {
     }
 });
 
-ipcMain.on("search-domain", (event, data) => {
+ipcMain.on("search-domain", (event, data, type) => {
     
     const targetIndex = data.number ?? activeTabIndex;
     const targetView = webViews[targetIndex];
 
     if (targetView && targetView.webContents) {
-        targetView.webContents.loadURL(data.domain);
+        if (data.type === "url") {
+            targetView.webContents.loadURL(data.domain);
+        } else if (data.type === "file") {
+            targetView.webContents.loadFile(data.domain);
+        }
+        
     }
     
     const now = new Date();
@@ -381,7 +387,7 @@ const template = [
         if (win) {
             win.webContents.send("new-tab", "https://google.com");
         }n}},
-        { label: 'Close Tab', accelerator: 'CmdOrCtrl+W', click: closetab(activeTabIndex)}
+        { label: 'Close Tab', accelerator: 'CmdOrCtrl+W', click: () => {closetab(activeTabIndex)}}
     ]
   }
 ];
