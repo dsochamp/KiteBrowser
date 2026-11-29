@@ -1,6 +1,6 @@
 # KiteBrowser
 
-![App Picture](https://user-cdn.hackclub-assets.com/01a13f9c-baac-7c19-b0a0-d9960052f47b/Screenshot%202026-10-15%20at%204.37.15%E2%80%AFpm.png)
+![App Picture](https://user-cdn.hackclub-assets.com/01a2030c-cd17-7f87-8c2a-a138907da99a/Screenshot%202026-11-22%20at%203.38.06%E2%80%AFpm.png)
 
 ## TL:DR
 
@@ -8,7 +8,7 @@ KiteBrowser is a browser built using ```electronjs``` as a compiler. The app wor
 
 ## Installation
 
-When you install the ```.zip``` from the Github release you have to unzip the folder, then open a Terminal at the location of the folder and run this command: ```open "kitebrowser.app"```.
+You can install the app using the ```.dmg``` uploaded or unpackaged the ```.zip``` to directly open the ```.app``` file. Sometimes you require to set specific permissions if you are not directly installing the app. If you want, you can also install the project and in the project's terminal folder run ```npm start```.
 
 ## Tech-Stack
 
