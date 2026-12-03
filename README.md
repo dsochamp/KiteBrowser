@@ -2,7 +2,7 @@
 
 ![App Picture](https://user-cdn.hackclub-assets.com/01a2030c-cd17-7f87-8c2a-a138907da99a/Screenshot%202026-11-22%20at%203.38.06%E2%80%AFpm.png)
 
-## TL:DR
+## Summary
 
 KiteBrowser is a browser built using ```electronjs``` as a compiler. The app works by being run on HTML, CSS and JS compiled into a macOS app (for now) using ```electronjs```. Using the webviewer and Chromium content that electronjs uses you can create more webviews, creating the ability to request HTML content from webpages and put it inside a webview.
 
