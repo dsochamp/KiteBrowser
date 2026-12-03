@@ -2,9 +2,65 @@
 <html>
     <head>
         <link rel="stylesheet" href="style.css">
+
+        <style>
+            body {
+                display: grid;
+                place-items: center;
+                align-items: center;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                place-items: center;
+                background-size: contain;
+                background-position: center;
+                background-image: url('Images/LandingPage.png');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                margin: auto;
+            }
+
+            body * {
+                margin: 0;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: 6rem;
+                color: whitesmoke;
+                line-height: 0.78;
+                background-image: url('Images/Landingpagetextoverlay.png');
+                background-size: cover;
+                background-position: center;
+
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+
+                color: rgba(245, 245, 245, 0.211);
+                text-box-trim: trim-both;
+                text-box-edge: cap alphabetic;
+ 
+            }
+
+            #quickactions {
+                height: 10vh;
+                width: 40vw;
+                background-color: whitesmoke;
+                border: solid 2px white;
+                margin: 0;
+                corner-shape: squircle;
+                border-radius: 2rem;
+            }
+        </style>
     </head>
     <body>
         <h1>Kite Browser</h1>
+        <br><br>
+        <div id="quickactions">
+
+        </div>
         
     </body>
 </html>

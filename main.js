@@ -88,7 +88,7 @@ function createWindow() {
 
     win.contentView.addChildView(intitialView);
 
-    intitialView.webContents.loadURL("https://google.com");
+    intitialView.webContents.loadFile("landingpage.html");
 
     intitialView.webContents.on("did-finish-load", () => {
         win.webContents.send("urlchanged", intitialView.webContents.getURL());
