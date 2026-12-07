@@ -8,7 +8,7 @@ KiteBrowser is a browser built using ```electronjs``` as a compiler. The app wor
 
 ## Installation
 
-You can install the app using the ```.dmg``` uploaded or unpackaged the ```.zip``` to directly open the ```.app``` file. Sometimes you require to set specific permissions if you are not directly installing the app. If you want, you can also install the project and in the project's terminal folder run ```npm start```.
+You can install the app using the ```.dmg``` uploaded or unpackaged the ```.zip``` to directly open the ```.app``` file. Sometimes you require to set specific permissions if you are not directly installing the app.
 
 ## Tech-Stack
 
