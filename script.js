@@ -54,7 +54,7 @@ function renderTabs() {
         number: activeTabIndex + 1
       });
 
-      searchBoxContent.textContent = tabs[activeTabIndex + 1].url;
+      searchBoxContent.textContent = tabs[activeTabIndex + 1].url || '';
 
       window.electronAPI.closeTab({
         number: tabs.indexOf(event)
@@ -142,53 +142,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('keydown', (event) => {
 
-  if (event.key === 'Enter') {
-    if (document.activeElement === searchBoxContent) {
-      if (searchQuery.includes(' ') && !(searchQuery.startsWith === 'file:///')) {
-        searchQuery = 'https://google.com/search?q=' + searchQuery.replaceAll(' ', '+');
-        searchQuery = "http:" + searchQuery 
-        window.electronAPI.searchDomain({
-        domain: searchQuery,
-        number: activeTabIndex,
-        type: "url"
-      });
-      } else if (searchQuery.startsWith('file:///')) {
-        let searchQuery = searchBoxContent.value.trim();
-        searchQuery = searchQuery.replaceAll('file://', '')
+  if (event.key === 'Enter' && document.activeElement === searchBoxContent) {
 
+      let searchQuery = searchBoxContent.value.trim();
+      if (!searchQuery) return;
+
+      if (searchQuery.startsWith('file:///')) {
+        searchQuery = searchQuery.replace('file:///', '')
+        
         window.electronAPI.searchDomain({
-        domain: searchQuery,
-        number: activeTabIndex,
-        type: "file"
-      });
+          domain: searchQuery,
+          number: activeTabIndex,
+          type: "file"
+        });
       } else if (searchQuery.startsWith('localhost:')) {
-        let searchQuery = searchBoxContent.value.trim();
-        searchQuery = "http:" + searchQuery 
+        searchQuery = "http://" + searchQuery;
+        console.log(searchQuery)
         window.electronAPI.searchDomain({
-        domain: searchQuery,
-        number: activeTabIndex,
-        type: "url"
-      });
-      } else if ((!searchQuery.startsWith('https://') && !searchQuery.startsWith('http://') && !searchQuery.startsWith('localhost:')) && searchQuery.includes('.')) {
-        let searchQuery = searchBoxContent.value.trim();
+          domain: searchQuery,
+          number: activeTabIndex,
+          type: "file"
+        });
+      } else if (searchQuery.startsWith('http://') || searchQuery.startsWith("https://")) {
+       
+        window.electronAPI.searchDomain({
+          domain: searchQuery,
+          number: activeTabIndex,
+          type: "url"
+        });
+      } else if (!searchQuery.includes(" ") && searchQuery.includes('.')) {
         searchQuery = 'https://' + searchQuery;
         tabs[activeTabIndex].title = searchQuery.split('/')[2];
-        searchQuery = "http:" + searchQuery 
+
+        console.log(searchQuery)
         window.electronAPI.searchDomain({
-        domain: searchQuery,
-        number: activeTabIndex,
-        type: "url"
-      });
-      } else if (!searchQuery.startsWith('https://') && !searchQuery.startsWith('http://') && !searchQuery.startsWith('file:///')) {
-        let searchQuery = searchBoxContent.value.trim();
-        searchQuery = 'https://google.com/search?q=' + searchQuery;
-        searchQuery = "http:" + searchQuery 
+          domain: searchQuery,
+          number: activeTabIndex,
+          type: "url"
+        });
+      } else {
+        searchQuery = "https://google.com/search?q=" + encodeURIComponent(searchQuery);
         window.electronAPI.searchDomain({
-        domain: searchQuery,
-        number: activeTabIndex,
-        type: "url"
-      });
-      } 
+          domain: searchQuery,
+          number: activeTabIndex,
+          type: "url"
+        });
+      }
 
 
       const tab = tabs[activeTabIndex];
@@ -202,9 +201,9 @@ document.addEventListener('keydown', (event) => {
         if (!tab || !getTitle) return 'google.com'; 
         tab.title = getTitle; 
       });
+
       renderTabs();
     }
-  }
 });
 
 let backbtn = document.getElementById('back')
@@ -310,7 +309,7 @@ window.electronAPI.openNewTab((url) => {
     window.electronAPI.getTitle((getTitle) => { 
       const tab = tabs[activeTabIndex]; 
       if (!tab || !getTitle) return 'No title'; 
-      tabs[-1].title = getTitle; 
+      tabs[tabs.length - 1].title = getTitle; 
     });
 
     activeTabIndex = tabs.length - 1;
