@@ -143,34 +143,35 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('keydown', (event) => {
 
   if (event.key === 'Enter' && document.activeElement === searchBoxContent) {
-
       let searchQuery = searchBoxContent.value.trim();
+
       if (!searchQuery) return;
 
       if (searchQuery.startsWith('file:///')) {
-        searchQuery = searchQuery.replace('file:///', '')
-        
+        searchQuery = searchQuery.replace('file://', '');
         window.electronAPI.searchDomain({
           domain: searchQuery,
           number: activeTabIndex,
           type: "file"
         });
       } else if (searchQuery.startsWith('localhost:')) {
+        searchQuery = searchBoxContent.value.trim();
         searchQuery = "http://" + searchQuery;
         console.log(searchQuery)
         window.electronAPI.searchDomain({
           domain: searchQuery,
           number: activeTabIndex,
-          type: "file"
+          type: "url"
         });
       } else if (searchQuery.startsWith('http://') || searchQuery.startsWith("https://")) {
-       
+       searchQuery = searchBoxContent.value.trim();
         window.electronAPI.searchDomain({
           domain: searchQuery,
           number: activeTabIndex,
           type: "url"
         });
       } else if (!searchQuery.includes(" ") && searchQuery.includes('.')) {
+        searchQuery = searchBoxContent.value.trim();
         searchQuery = 'https://' + searchQuery;
         tabs[activeTabIndex].title = searchQuery.split('/')[2];
 
@@ -181,6 +182,7 @@ document.addEventListener('keydown', (event) => {
           type: "url"
         });
       } else {
+        searchQuery = searchBoxContent.value.trim();
         searchQuery = "https://google.com/search?q=" + encodeURIComponent(searchQuery);
         window.electronAPI.searchDomain({
           domain: searchQuery,

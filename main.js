@@ -12,6 +12,7 @@ const {
 
 let dataPath = path.join(__dirname, "data.json")
 
+
 function addData([url, visitedAt], type) {
     if (type === "history") {
         const data = readData();
