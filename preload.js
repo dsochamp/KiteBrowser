@@ -19,8 +19,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
         })
     },
 
-    searchDomain: (domain, number, type) => {
-        ipcRenderer.send("search-domain", domain, number, type);
+    searchDomain: (data) => {
+        ipcRenderer.send("search-domain", data);
     },
 
     backPage: (domain) => {
@@ -31,8 +31,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
         ipcRenderer.send("bookmark-tab", domain)
     },
 
-    switchTab: (number) => {
-        ipcRenderer.send("switch-tab", number)
+    switchTab: (data) => {
+        ipcRenderer.send("switch-tab", data)
     },
 
     trafficlightsChanged: (callback) => {
@@ -42,14 +42,11 @@ contextBridge.exposeInMainWorld("electronAPI", {
     URLchanged: (callback) => {
         ipcRenderer.on("urlchanged", (_event, URLchanged) => callback(URLchanged))
     },
-    addTab: (boolean, number) => {
-        ipcRenderer.send("add-tab", boolean, number);
-    },
     getTitle: (callback) => {
         ipcRenderer.on("get-title", (_event, getTitle) => callback(getTitle))
     },
-    closeTab: (number) => {
-        ipcRenderer.on("close-tab", number)
+    closeTab: (data) => {
+        ipcRenderer.on("close-tab", data)
     },
 
     openNewTab: (callback) => {

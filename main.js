@@ -71,7 +71,7 @@ function createWindow() {
         }
     });
 
-    win.loadFile("index.html");
+    win.loadFile(path.join(__dirname, "index.html"));
 
     win.on("enter-full-screen", () => {
         win.webContents.send("movetrafficlights", true)
@@ -93,7 +93,9 @@ function createWindow() {
 
     win.contentView.addChildView(intitialView);
 
-    intitialView.webContents.loadFile("landingpage.html");
+    intitialView.webContents.loadFile(
+    path.join(__dirname, "landingpage.html")
+);
 
     intitialView.webContents.on("did-finish-load", () => {
         win.webContents.send("urlchanged", intitialView.webContents.getURL());
@@ -101,12 +103,13 @@ function createWindow() {
     });
 
 
-    view.webContents.on("page-title-updated", (event, title) => {
-        mainWindow.webContents.send("tab-title-update", {
-            number: tabIndex,
+    intitialView.webContents.on("page-title-updated", (event, title) => {
+        win.webContents.send("tab-title-updated", {
+            number: 0,
             title: title
-        })
-    })
+        });
+    });
+
 
 }
 
@@ -222,7 +225,7 @@ ipcMain.on("reload-page", () => {
     }
 });
 
-ipcMain.on("search-domain", (event, data, type) => {
+ipcMain.on("search-domain", (event, data) => {
     
     const targetIndex = data.number ?? activeTabIndex;
     const targetView = webViews[targetIndex];
@@ -412,7 +415,7 @@ const template = [
         { label: 'New Tab', accelerator: 'CmdOrCtrl+T', click: () => {const win = BrowserWindow.getFocusedWindow();
         if (win) {
             win.webContents.send("new-tab", "https://google.com");
-        }n}},
+        }}},
         { label: 'Close Tab', accelerator: 'CmdOrCtrl+W', click: () => {closetab(activeTabIndex)}}
     ]
   }
