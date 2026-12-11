@@ -9,6 +9,16 @@ contextBridge.exposeInMainWorld("electronAPI", {
         ipcRenderer.send("reload-page");
     },
 
+    opencloseHistory: () => {
+        ipcRenderer.send("open-history")
+    },
+
+    onTabTitleUpdated: (callback) => {
+        ipcRenderer.on('tab-title-updated', (event, data) => {
+            callback(data);
+        })
+    },
+
     searchDomain: (domain, number, type) => {
         ipcRenderer.send("search-domain", domain, number, type);
     },

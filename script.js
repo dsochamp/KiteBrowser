@@ -54,11 +54,13 @@ function renderTabs() {
         number: activeTabIndex + 1
       });
 
-      searchBoxContent.textContent = tabs[activeTabIndex + 1].url || '';
+      const closingIndex = index;
 
       window.electronAPI.closeTab({
-        number: tabs.indexOf(event)
+        number: closingIndex
       });
+
+      searchBoxContent.value = tabs[activeTabIndex].domain || '';
 
       renderTabs();
     });
@@ -70,7 +72,7 @@ function renderTabs() {
       window.electronAPI.switchTab({
         number: activeTabIndex
       });
-      searchBoxContent.textContent = tabs[activeTabIndex].url;
+      searchBoxContent.textContent = tabs[activeTabIndex].domain || '';
       renderTabs();
     });
 
@@ -82,7 +84,7 @@ function renderTabs() {
 }
 
 function addTab() {
-  const nextNumber = tabs.length + 1;
+  const nextNumber = tabs.length;
   tabs.push({ title: `Tab ${nextNumber}`, domain: landingpage, history: [landingpage], historyIndex: 0});
   activeTabIndex = tabs.length - 1;
   window.electronAPI.addTab({
@@ -91,28 +93,24 @@ function addTab() {
     number: activeTabIndex
   });
   window.electronAPI.searchDomain({
-    domain: landingpage 
+    domain: landingpage,
+    number: activeTabIndex,
+    type: 'url'
   });
   window.electronAPI.switchTab({
     number : activeTabIndex
   });
-  searchBoxContent.textContent = tabs[activeTabIndex].url
-  searchBoxContent.value = '';
+
+  searchBoxContent.value = landingpage;
   renderTabs();
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  const addTabButton = document.getElementById('addTabButton');
-  if (addTabButton) {
-    addTabButton.addEventListener('click', addTab);
-  }
-
-  renderTabs();
-});
 
 const page = document.getElementById("pagerender");
 
 function updateWebViewSize() {
+
+  if (!page) return;
+
   const rect = page.getBoundingClientRect();
 
   window.electronAPI.setPageBounds({
@@ -131,13 +129,19 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   }
 
+  if (page) {
+    const observer = new ResizeObserver(updateWebViewSize);
+    observer.observe(page);
+    updateWebViewSize();
+  }
+  
+
+  const addTabButton = document.getElementById('addTabButton');
+  if (addTabButton) {
+    addTabButton.addEventListener('click', addTab);
+  }
+
   renderTabs();
-
-  const observer = new ResizeObserver(updateWebViewSize);
-
-  observer.observe(page);
-
-  updateWebViewSize();
 });
 
 document.addEventListener('keydown', (event) => {
@@ -192,17 +196,16 @@ document.addEventListener('keydown', (event) => {
       }
 
 
-      const tab = tabs[activeTabIndex];
+      const tabIndex = activeTabIndex;
+      const tab = tabs[tabIndex];
+
+      if (!tab) return;
 
       tab.history = tab.history.slice(0, tab.historyIndex + 1);
       tab.history.push(searchQuery);
       tab.historyIndex = tab.history.length - 1;
       tab.domain = searchQuery;
-      window.electronAPI.getTitle((getTitle) => { 
-        const tab = tabs[activeTabIndex]; 
-        if (!tab || !getTitle) return 'google.com'; 
-        tab.title = getTitle; 
-      });
+      tab.title = 'Loading...';
 
       renderTabs();
     }
@@ -217,27 +220,26 @@ backbtn.addEventListener('click', () => {
 
   if (!(pageBehind === undefined)) {
     window.electronAPI.searchDomain({
-      domain: pageBehind
+      domain: pageBehind,
+      number: activeTabIndex,
+      type: 'url'
     });
 
     tab.historyIndex -= 1;
     tab.domain = pageBehind;
     searchBoxContent.value = pageBehind;
-    window.electronAPI.getTitle((getTitle) => { 
-      const tab = tabs[activeTabIndex]; 
-      if (!tab || !getTitle) return 'google.com'; 
-      tab.title = getTitle; 
-    });
+    const tabIndex = activeTabIndex
+    tab.title = 'Loading...';
+    renderTabs();
   }
 });
 
 let bookmarkbtn = document.getElementById('bookmark')
 bookmarkbtn.addEventListener('click', () => {
   const tab = tabs[activeTabIndex]
-  tabdomain = tab.domain
 
   window.electronAPI.bookmarkTab({
-    domain: tabdomain
+    domain: tab.domain
   });
 })
 
@@ -250,28 +252,25 @@ forwardbtn.addEventListener('click', () => {
 
   if (!(pageFront === undefined)) {
     window.electronAPI.searchDomain({
-      domain: pageFront
+      domain: pageFront,
+      number: activeTabIndex,
+      type: 'url'
     });
     
     tab.historyIndex += 1;
     tab.domain = pageFront;
     searchBoxContent.value = pageFront;
-    window.electronAPI.getTitle((getTitle) => { 
-      const tab = tabs[activeTabIndex]; 
-      if (!tab || !getTitle) return 'google.com'; 
-      tab.title = getTitle; 
-    });
+    const tabIndex = activeTabIndex
+    tab.title = 'Loading...';
+    renderTabs();
   }
 });
 
 window.electronAPI.trafficlightsChanged((isFullscreen) => {
   const tabRow = document.querySelector(".tab-row")
 
-  if (isFullscreen) {
-    tabRow.classList.add("fullscreen")
-  } else {
-    tabRow.classList.remove("fullscreen")
-  }
+  tabRow.classList.toggle("fullscreen", isFullscreen)
+
 })
 
 window.electronAPI.URLchanged((URLchanged) => {
@@ -279,24 +278,11 @@ window.electronAPI.URLchanged((URLchanged) => {
 
   if (!tab || !URLchanged) return;
 
-  window.electronAPI.getTitle((getTitle) => { 
-    const tab = tabs[activeTabIndex]; 
-    if (!tab || !getTitle) return 'google.com'; 
-    tab.title = getTitle; 
-  });
-
   tab.domain = URLchanged;
   searchBoxContent.value = URLchanged;
   renderTabs();
 });
 
-window.electronAPI.getTitle((getTitle) => {
-  const tab = tabs[activeTabIndex];
-
-  if (!tab || !getTitle) return;
-
-  tab.title = getTitle;
-});
 
 window.electronAPI.openNewTab((url) => {
     const nextNumber = tabs.length + 1;
@@ -308,13 +294,9 @@ window.electronAPI.openNewTab((url) => {
         historyIndex: 0
     });
 
-    window.electronAPI.getTitle((getTitle) => { 
-      const tab = tabs[activeTabIndex]; 
-      if (!tab || !getTitle) return 'No title'; 
-      tabs[tabs.length - 1].title = getTitle; 
-    });
+    const newTabIndex = tabs.length - 1;
 
-    activeTabIndex = tabs.length - 1;
+    activeTabIndex = newTabIndex;
 
     window.electronAPI.addTab({
         boolean: true,
@@ -326,3 +308,23 @@ window.electronAPI.openNewTab((url) => {
     renderTabs();
 });
 
+function refreshTabTitle(tabIndex) {
+  window.electronAPI.getTitle((pageTitle) => {
+    const tab = tabs[tabIndex];
+
+    if (!tab || !pageTitle) return;
+
+    tab.title = pageTitle;
+    renderTabs();
+  })
+}
+
+window.electronAPI.onTabTitleUpdated((data) => {
+  const tab = tabs[data.number];
+
+  if (!tab) return;
+
+  tab.title = data.title || 'New Tab';
+
+  renderTabs();
+})

@@ -2,6 +2,7 @@
 <html>
     <head>
         <link rel="stylesheet" href="style.css">
+        <script src="landingpage.js" defer></script>
 
         <style>
             body {
@@ -45,13 +46,30 @@
             }
 
             #quickactions {
-                height: 10vh;
-                width: 40vw;
+                height: min-content;
+                width: min-content;
                 background-color: whitesmoke;
                 border: solid 2px white;
                 margin: 0;
                 corner-shape: squircle;
-                border-radius: 2rem;
+                border-radius: 3rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            img {
+                width: 4rem;
+                corner-shape: squircle;
+                background: none;
+                border: none;
+                border-radius: 5vw;
+                padding: 0.5vw;
+            }
+
+            button {
+                 background: none;
+                 border: none;
             }
         </style>
     </head>
@@ -59,7 +77,7 @@
         <h1>Kite Browser</h1>
         <br><br>
         <div id="quickactions">
-
+            <button id="historybutton"><img src="Images/History.png"></button>
         </div>
         
     </body>

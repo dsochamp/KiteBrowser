@@ -81,7 +81,11 @@ function createWindow() {
         win.webContents.send("movetrafficlights", false)
     });
 
-    const intitialView = new WebContentsView();
+    const intitialView = new WebContentsView({
+        webPreferences: {
+            preload: path.join(__dirname, "preload.js")
+        }
+    });
 
     handleNewTab(intitialView, win);
 
@@ -95,6 +99,14 @@ function createWindow() {
         win.webContents.send("urlchanged", intitialView.webContents.getURL());
         win.webContents.send("get-title", intitialView.webContents.getTitle());
     });
+
+
+    view.webContents.on("page-title-updated", (event, title) => {
+        mainWindow.webContents.send("tab-title-update", {
+            number: tabIndex,
+            title: title
+        })
+    })
 
 }
 
@@ -144,6 +156,10 @@ function removeHistory() {
         historyView.webContents.destroy();
     }
 
+    if (index !== -1) {
+        webViews.splice(index, 1);
+    }
+    
     historyView = null;
 
     if (webViews.length === 0) {
@@ -223,7 +239,7 @@ ipcMain.on("search-domain", (event, data, type) => {
     const now = new Date();
     const time = now.toLocaleTimeString(); 
 
-    if (data.domain !== 'https://google.com') {
+    if (data.domain !== path.join(__dirname,'landingpage.html')) {
         addData([data.domain, time], 'history');
     };
 });
@@ -267,6 +283,15 @@ ipcMain.on("switch-tab", (event, data) => {
     const now = new Date();
     const time = now.toLocaleTimeString(); 
 });
+
+ipcMain.on("open-history", () => {
+    if (!historyView) {
+            addHistory();
+        } else {
+            removeHistory();
+        }
+});
+
 
 function closetab(number) {
     const win = BrowserWindow.getFocusedWindow();
