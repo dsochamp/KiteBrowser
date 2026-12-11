@@ -4,7 +4,7 @@
 
 ## Summary
 
-KiteBrowser is a browser built using ```electronjs``` as a compiler. The app works by being run on HTML, CSS and JS compiled into a macOS app (for now) using ```electronjs```. Using the webviewer and Chromium content that electronjs uses you can create more webviews, creating the ability to request HTML content from webpages and put it inside a webview.
+KiteBrowser is a browser built using ```electronjs``` as a compiler. The app works by being run on HTML, CSS and JS compiled into a macOS app (for now) using ```electronjs```. Using the webviewer and Chromium content that electronjs uses you can create more webviews, creating the ability to request HTML content from webpages and put it inside multiple webViews (or tabs) to create a fully functional browser capable of regulars links, localhosts and even opening local files.
 
 ## Installation
 
