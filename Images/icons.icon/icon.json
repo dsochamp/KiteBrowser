@@ -6,11 +6,15 @@
     {
       "layers" : [
         {
-          "blend-mode" : "normal",
-          "glass" : true,
-          "image-name" : "1.png",
-          "name" : "1",
-          "opacity" : 1
+          "image-name" : "kitelogo.png",
+          "name" : "kitelogo",
+          "position" : {
+            "scale" : 0.7,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
         }
       ],
       "shadow" : {
