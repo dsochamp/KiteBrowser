@@ -8,13 +8,20 @@ KiteBrowser is a browser built using ```electronjs``` as a compiler. The app wor
 
 ## Installation
 
-You can install the app using the ```.dmg``` uploaded or unpackage the ```.zip``` to directly open the ```.app``` file. Please note that for both the ```.dmg``` and the ```.zip``` file you have to run ```xattr -cr "PATH_TO_FILE" so Apple doesn't flag the app as malware due to it being installed from the internet. You also have the option of downloading the project folder and running ```npm install``` followed by ```npm start``` if you don't use macOS or happen to have ```npm``` installed and prefer that method.
+You can install the app using the ```.dmg``` uploaded or unpackage the ```.zip``` to directly open the ```.app``` file. Please note that for both the ```.dmg``` and the ```.zip``` file you have to run ```xattr -cr "PATH_TO_FILE"``` so Apple doesn't flag the app as malware due to it being installed from the internet. You also have the option of downloading the project folder and running ```npm install``` followed by ```npm start``` if you don't use macOS or happen to have ```npm``` installed and prefer that method.
 
 ## Tech-Stack
 
 KiteBrowser was coded using HTML, CSS and JS and compiled using ```electronjs``` into a macOS app (available in the Github Release). The main js file (aptly named ```main.js```) communicates with ```script.js``` which is the file connected to the main ```index.html``` through a middle-man js file called ```preload.js``` which uses ```ipc``` to communicate between them. This processs is used to enable features like backwards and forwards. JSON is also used to store history and bookmarks.
 
 The app icon was made using the XCode icon composer tool to turn the .png into a .icns file. A more refined liquid glass version will be published soon.
+
+## Features
+
+- View webpages on the internet
+- View localhosts through http
+- Open files including images, pdfs etc. by typing ```file://[PATH_TO_FILE]```
+- View local History by typing ```Cmd+Y```
 
 ## Future Plans
 
